@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting Management System Dashboard</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    padding:20px;
+    border-right:1px solid rgba(255,255,255,0.1);
+}
+
+.logo-section{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+/* INSERT COMPANY LOGO HERE */
+
+.logo-section h2{
+    margin-top:10px;
+    color:#38bdf8;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:12px;
+}
+
+.sidebar ul li a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#38bdf8;
+    transform:translateX(5px);
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    padding:25px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.search-box{
+    width:300px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.profile{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.profile button{
+    background:#38bdf8;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:20px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#94a3b8;
+}
+
+.card .amount{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* CHART AREA */
+
+.chart-section{
+    background:rgba(255,255,255,0.08);
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:30px;
+}
+
+.chart-placeholder{
+    height:300px;
+    margin-top:20px;
+    border-radius:15px;
+    background:linear-gradient(
+    to top,
+    #22c55e 30%,
+    transparent 30%
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+/* TABLE */
+
+.table-section{
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#38bdf8;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* LOWER GRID */
+
+.lower-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.panel{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+}
+
+.alert{
+    background:#dc2626;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.success{
+    background:#16a34a;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.warning{
+    background:#f59e0b;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+body{
+    flex-direction:column;
+}
+
+.sidebar{
+    width:100%;
+}
+
+.lower-grid{
+    grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo-section">
+
+        <!-- INSERT COMPANY LOGO HERE -->
+
+        <h2>TAIFA NEXUS</h2>
+
+    </div>
+
+    <ul>
+        <li><a href="project.html">Dashboard</a></li>
+        <li><a href="budget.html">Budget Management</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="transactions.html">Transactions</a></li>
+        <li><a href="receivables.html">Receivables</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="alerts.html">Alerts</a></li>
+        <li><a href="settings.html">Settings</a></li>
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="profile">
+
+            <!-- INSERT USER PROFILE IMAGE HERE -->
+
+            <span id="loggedInUser">
+    Loading...
+</span>
+
+            <button>Logout</button>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <div class="amount" id="totalRevenue">
+            KES 0.00
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Total Expenses</h3>
+        <div class="amount" id="totalExpenses">
+            KES 0.00
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Net Profit</h3>
+        <div class="amount" id="netProfit">
+            KES 0.00
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Cash Balance</h3>
+        <div class="amount" id="cashBalance">
+            KES 0.00
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Outstanding Invoices</h3>
+        <div class="amount" id="outstandingInvoices">
+            KES 0.00
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Inventory Value</h3>
+        <div class="amount" id="inventoryValue">
+            KES 0.00
+        </div>
+    </div>
+
+</div>
+
+    <!-- CHART -->
+
+    <div class="chart-placeholder">
+
+    <!-- Chart.js Canvas -->
+
+    <canvas id="incomeExpenseChart"></canvas>
+
+</div>
+
+    <!-- TRANSACTIONS -->
+
+    <div class="table-section">
+
+        <h2>Recent Transactions</h2>
+
+        <br>
+
+        <table>
+
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+
+    <tbody id="recentTransactions">
+
+        <!-- Loaded from backend -->
+
+    </tbody>
+
+</table>
+
+    </div>
+
+    <!-- BOTTOM PANELS -->
+
+    <!-- BOTTOM PANELS -->
+
+<div class="lower-grid">
+
+    <!-- BUDGET ALERTS PANEL -->
+
+    <div class="panel">
+
+        <h2>Budget Alerts</h2>
+
+        <div id="budgetAlertsContainer">
+
+            <!--
+                Budget alerts will be loaded dynamically
+                from backend/database.
+
+                Example:
+                Marketing budget exceeded.
+                Transport budget nearing limit.
+                Operations budget exhausted.
+            -->
+
+            <div class="warning">
+                No budget alerts available.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATIONS PANEL -->
+
+    <div class="panel">
+
+        <h2>Notifications</h2>
+
+        <div id="notificationsContainer">
+
+            <!--
+                Notifications loaded dynamically.
+
+                Example:
+                Supplier payment completed.
+                Invoice due tomorrow.
+                New inventory received.
+            -->
+
+            <div class="success">
+                No notifications available.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
